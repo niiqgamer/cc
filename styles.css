@@ -689,6 +689,7 @@ body[data-world="day"] .detail-tag{color:#3e697a!important}
 .sunny .battle-scenery::before{background-position:center top}
 .sunny .battle-scenery::after{background:linear-gradient(180deg,#3a84762a,transparent 44%,#2b60402b 78%,#2047378f)}
 .unit-sprite,.turn-enemy{background-image:url(assets/rift-beast.webp);background-repeat:no-repeat;background-size:800% 1100%;background-position:calc(var(--sprite-x) * 100% / 7) calc(80% + var(--sprite-y) * 10%)}
+.unit-sprite.individual-sprite{background-image:var(--chibi);background-size:contain;background-position:center bottom}
 .day-battle .combat-meter,.day-battle .initiative{color:#2a5158;background:#e6efdc;border-color:#a9bfb0}
 .day-battle .combat-meter strong,.day-battle .combat-round b,.day-battle .combat-round small,.day-battle .initiative>strong,.day-battle .deck-heading strong,.day-battle .deck-heading small{color:#2c5a69}
 .day-battle .party-meter b{color:#256851}
@@ -879,6 +880,9 @@ body .hero-sheet .dialog-header .icon-button,body[data-world="day"] .hero-sheet 
 .showcase-skill{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:5px;min-width:0;text-align:left;border:1px solid #837292;border-radius:8px;background:linear-gradient(135deg,#2a3a54,#222842);color:#fff0d4;padding:5px;line-height:1.3;transition:background .15s,border-color .15s}
 .showcase-skill:hover,.showcase-skill[aria-pressed="true"]{border-color:var(--hero-tone);background:linear-gradient(130deg,color-mix(in srgb,var(--hero-tone) 25%,#233451),#2b3450);box-shadow:0 0 9px color-mix(in srgb,var(--hero-tone) 23%,transparent)}
 .skill-emblem{display:grid;place-items:center;width:34px;height:34px;border-radius:6px;border:1px solid #9782a3;background:#202943;color:var(--hero-tone)}
+.skill-art{display:block;object-fit:contain;border-radius:3px}
+.skill-emblem .skill-art{width:100%;height:100%;min-width:0;min-height:0}
+.battle-command .skill-art{width:100%;height:auto}
 .showcase-skill>span:nth-child(2){display:grid;min-width:0}
 .showcase-skill strong{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .showcase-skill small{font-size:8px;color:#cbd5df}

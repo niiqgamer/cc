@@ -1,5 +1,5 @@
 import {icon} from './icons.js';
-import {elements,heroes,heroMap,portrait,formations,materials,recipes,stageInfo,readState,storageKey,skillsByHero,skillLabels,skillDescription,resonancesByHero} from './data.js';
+import {elements,heroes,heroMap,portrait,chibi,formations,materials,recipes,stageInfo,readState,storageKey,skillsByHero,skillLabels,skillDescription,resonancesByHero,summonRates,summonTier} from './data.js';
 
 const state = readState();
 const main = document.querySelector('#main');
@@ -14,7 +14,7 @@ const nav = [
 ];
 const labels = Object.fromEntries(nav.map(([page,,label])=>[page,label]));
 const limits = {energy:120,assist:50};
-const tierColors = {R:'#91c2ff',SR:'#c494ff',SSR:'#ffd489'};
+const tierColors = {C:'#c4c9d3',R:'#91c2ff',SR:'#c494ff',SSR:'#ffd489'};
 let page = 'campaign';
 let raceFilter = 'all';
 let chosenStage = state.stage;
@@ -311,6 +311,12 @@ const equipmentSlots = [['มือ','sword'],['เกราะ','shield'],['เ
 const skillGlyph = {basic:'sword',heal:'plus',guard:'shield',freeze:'snow',area:'spark',strike:'swords',siphon:'moon'};
 let heroDemoRun = 0;
 
+function skillIcon(skill,size) {
+  return skill.icon
+    ? `<img class="skill-art" src="${skill.icon}" width="${size}" height="${size}" alt="">`
+    : icon(skillGlyph[skill.type],size);
+}
+
 function gearSocket(hero,unit,slot,glyph) {
   const gear = state.gear.find(item=>item.uid===unit?.gear[slot]);
   const recipe = recipes.find(recipe=>recipe.id===gear?.recipe);
@@ -322,6 +328,7 @@ function heroDialog(id) {
   const hero = heroMap[id], unit = state.owned[id], element = elements[hero.element];
   const values = unit?stats(id):hero;
   const skills = skillsByHero[id];
+  const resonanceLinks = resonancesByHero[id];
   const inTeam = activeTeam();
   const scroll = dialog.querySelector('.showcase-arena')?.dataset.hero===id?dialog.scrollTop:0;
   const upgradeControl = (type,label,value,cost,glyph,locked)=>`<button class="hero-upgrade ${type==='level'?'major':''}" data-action="upgrade" data-id="${id}" data-type="${type}" ${locked?'disabled':''}>
@@ -336,7 +343,7 @@ function heroDialog(id) {
           <div class="showcase-arena" data-hero="${id}">
             <strong>${icon('target',13)} ทดลองสกิล</strong>
             <div class="arena-ring"></div>
-            <i class="unit-sprite demo-unit" style="${heroSpriteStyle(hero,true)}" aria-hidden="true"></i>
+            <i class="unit-sprite demo-unit ${chibi(hero)?'individual-sprite':''}" style="${heroSpriteStyle(hero,true)}" aria-hidden="true"></i>
             <i class="unit-sprite demo-dummy" style="--sprite-x:5;--sprite-y:0" aria-hidden="true"></i>
             <div class="showcase-demo-effects"></div>
             <small class="demo-message" role="status">เลือกท่าด้านล่าง</small>
@@ -351,8 +358,8 @@ function heroDialog(id) {
             <span>${icon('bolt',18)}<b>${hero.speed}</b><small>ความเร็ว</small></span>
           </div>
           <section class="showcase-gear"><h4>${icon('bag',17)} อุปกรณ์</h4><div class="socket-grid">${equipmentSlots.map(([slot,glyph])=>gearSocket(hero,unit,slot,glyph)).join('')}</div></section>
-          <section class="showcase-resonance"><h4>${icon('spark',17)} Resonance</h4><p>ทำงานเมื่อทั้งคู่ลงสนามและคู่ยังมีชีวิต</p>
-            ${resonancesByHero[id].map(link=>{
+          ${resonanceLinks.length?`<section class="showcase-resonance"><h4>${icon('spark',17)} Resonance</h4><p>ทำงานเมื่อทั้งคู่ลงสนามและคู่ยังมีชีวิต</p>
+            ${resonanceLinks.map(link=>{
               const partner = heroMap[link.partner], active = inTeam.includes(id)&&inTeam.includes(partner.id);
               const summary = link.type==='damage'?'ดาเมจ +'+link.percent+'%':'ฟื้นคืนชีพ 1 ครั้ง · HP '+link.percent+'%';
               const detail = link.type==='damage'?'เมื่อทั้งคู่ลงสนามและยังมีชีวิต':'เมื่อถูกโค่นและคู่ยังมีชีวิต · 1 ครั้งต่อคนต่อการต่อสู้';
@@ -360,12 +367,12 @@ function heroDialog(id) {
                 <img src="${portrait(partner)}" alt=""><span><strong>${partner.name}</strong><small>${summary}</small></span><b>${active?'ทำงาน':'ยังไม่เข้าคู่'}</b>
               </button>`;
             }).join('')}
-          </section>
+          </section>`:''}
         </aside>
       </div>
       <section class="showcase-skills" aria-label="สกิลตัวละคร">
         <div class="showcase-skill-list">${skills.map((skill,index)=>`<button class="showcase-skill" data-action="hero-demo" data-id="${id}" data-skill="${index}" aria-pressed="${index===0}" title="${skillDescription(skill)}">
-          <span class="skill-emblem">${icon(skillGlyph[skill.type],21)}</span><span><small>${skillLabels[index]} · ${skill.cooldown?'CD '+skill.cooldown:'พร้อมทุกเทิร์น'}</small><strong>${skill.name}</strong></span><i>▶</i>
+          <span class="skill-emblem">${skillIcon(skill,21)}</span><span><small>${skillLabels[index]} · ${skill.cooldown?'CD '+skill.cooldown:'พร้อมทุกเทิร์น'}</small><strong>${skill.name}</strong></span><i>▶</i>
         </button>`).join('')}</div>
         <p class="showcase-description">${skillDescription(skills[0])}</p>
       </section>
@@ -490,8 +497,7 @@ function pull(count) {
   state.gems -= price;
   const results = [];
   for (let index=0;index<count;index++) {
-    const roll = Math.random();
-    const tier = state.pity===19 || roll<.07?'SSR':roll<.36?'SR':'R';
+    const tier = summonTier(Math.random(),state.pity);
     const pool = heroes.filter(hero=>hero.tier===tier);
     const hero = pool[Math.floor(Math.random()*pool.length)];
     const duplicate = !!state.owned[hero.id];
@@ -503,7 +509,7 @@ function pull(count) {
   }
   update();
   summoning = true;
-  const rarity = results.some(result=>result.hero.tier==='SSR')?'SSR':results.some(result=>result.hero.tier==='SR')?'SR':'R';
+  const rarity = Object.keys(summonRates).find(tier=>results.some(result=>result.hero.tier===tier));
   openDialog('ประตูอัญเชิญ',`<div class="summon-animation" style="--reveal:${tierColors[rarity]}"><div class="summon-orbit orbit-one"></div><div class="summon-orbit orbit-two"></div><div class="summon-orbit orbit-three"></div><div class="summon-core">${icon('spark',58)}</div></div><p class="center summon-wait">กำลังเปิดรอยแยก...</p><div class="dialog-actions center">${action('reveal','ข้ามแอนิเมชัน',null,'secondary')}</div>`,true);
   playSound('pull');
   const reveal = () => {
@@ -804,6 +810,8 @@ async function takeTurn(index=0,expectedId) {
 }
 
 function heroSpriteStyle(hero,bright) {
+  const spritePath = chibi(hero);
+  if (spritePath) return `--chibi:url('${spritePath}')`;
   const sprite = hero.art<5?hero.art:hero.art+3;
   const row = Math.floor(sprite/8)+(bright && sprite<8?0:1);
   return `--sprite-x:${sprite%8};--sprite-y:${row}`;
@@ -824,7 +832,7 @@ function battleUnit(unit, kind, current) {
   const attributes = `class="field-unit ${kind} ${knockedOut?'fallen':''} ${actorClass} ${active?'on-turn':''} ${unit.frozen?'frozen':''} ${effect?'affected '+effect.type:''}"
     data-unit="${unit.id}" style="--x:${unit.x}%;--y:${unit.y}%;--element:${element.color};${spriteStyle};--depth:${Math.round(unit.y)}"
     aria-label="${name}${support?' ผู้ช่วย':' พลังชีวิต '+fmt(unit.hp)+' จาก '+fmt(unit.max)}"`;
-  const content = `<span class="unit-figure"><span class="unit-shadow"></span><span class="unit-sprite"></span></span>
+  const content = `<span class="unit-figure"><span class="unit-shadow"></span><span class="unit-sprite ${hero&&chibi(hero)?'individual-sprite':''}"></span></span>
     <span class="unit-caption">${support?`<small>${icon('spark',10)} ผู้ช่วย</small>`:`<span class="unit-hp"><i style="width:${unit.hp/unit.max*100}%"></i></span>`}<strong>${name}</strong></span>`;
   if (kind==='ally') {
     const cooldown = skillWait(unit);
@@ -879,7 +887,7 @@ function battleDialog() {
       ${current.actor.enemy?'<span class="enemy-turn-message">ศัตรูกำลังออกท่า</span>':`<div class="battle-commands">${skillsByHero[current.actor.id].map((skill,index)=>{
         const cooldown = skillWait(current.actor,index);
         return `<button class="battle-command" data-action="battle-turn" data-id="${current.actor.id}" data-skill="${index}" ${!canAct||cooldown?'disabled':''} title="${skillDescription(skill)}">
-          ${icon(skillGlyph[skill.type],18)}<span><strong>${skill.name}</strong><small>${skillLabels[index]}${cooldown?' · รอ '+cooldown+' เทิร์น':skill.cooldown?' · CD '+skill.cooldown:''}</small></span>
+          ${skillIcon(skill,18)}<span><strong>${skill.name}</strong><small>${skillLabels[index]}${cooldown?' · รอ '+cooldown+' เทิร์น':skill.cooldown?' · CD '+skill.cooldown:''}</small></span>
         </button>`;
       }).join('')}</div>`}
       ${action('battle-auto',current.running?'หยุดออโต้':'ต่อสู้อัตโนมัติ','bolt','secondary',`aria-pressed="${current.running}"`)}
@@ -948,7 +956,7 @@ const handlers = {
   equip:({id,gear})=>equip(id,gear),
   unequip:({id,type})=>{delete state.owned[id].gear[type];update();heroGear(id,type);},
   pull:({count})=>pull(+count),
-  rates:()=>openDialog('อัตราการอัญเชิญ',`<div class="upgrade-list"><div><strong style="color:${tierColors.SSR}">SSR</strong><b>7%</b></div><div><strong style="color:${tierColors.SR}">SR</strong><b>29%</b></div><div><strong style="color:${tierColors.R}">R</strong><b>64%</b></div></div><p class="dialog-copy">หากไม่ออก SSR 19 ครั้งติดต่อกัน ครั้งที่ 20 จะได้ SSR แน่นอน ตัวละครระดับเดียวกันมีโอกาสออกเท่ากัน</p>`),
+  rates:()=>openDialog('อัตราการอัญเชิญ',`<div class="upgrade-list">${Object.entries(summonRates).map(([tier,rate])=>`<div><strong style="color:${tierColors[tier]}">${tier==='C'?'C (Common)':tier}</strong><b>${rate}%</b></div>`).join('')}</div><p class="dialog-copy">หากไม่ออก SSR 19 ครั้งติดต่อกัน ครั้งที่ 20 จะได้ SSR แน่นอน ตัวละครระดับเดียวกันมีโอกาสออกเท่ากัน</p>`),
   'summon-page':()=>{closeDialog();goto('summon');},
   'team-page':()=>{closeDialog();goto('team');},
   'forge-page':()=>{closeDialog();goto('forge');}
