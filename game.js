@@ -15,6 +15,8 @@ const nav = [
 const labels = Object.fromEntries(nav.map(([page,,label])=>[page,label]));
 const limits = {energy:120,assist:50};
 const tierColors = {C:'#c4c9d3',R:'#91c2ff',SR:'#c494ff',SSR:'#ffd489'};
+const commonFarmDropRate = .10;
+const commonFarmPool = heroes.filter(hero=>hero.tier==='C');
 let page = 'campaign';
 let raceFilter = 'all';
 let chosenStage = state.stage;
@@ -490,6 +492,17 @@ function equip(id,uid) {
   heroDialog(id);
   notify('สวมใส่ '+recipe.name+' ให้ '+heroMap[id].name);
 }
+function awardHero(hero) {
+  const owned = state.owned[hero.id];
+  if (owned) {
+    owned.shards += 2;
+  } else {
+    const stars = hero.tier==='SSR'?4:hero.tier==='SR'?3:2;
+    state.owned[hero.id] = {level:Math.min(20,state.level),rank:1,stars,shards:0,gear:{}};
+  }
+  return {hero,duplicate:!!owned};
+}
+
 function pull(count) {
   if (summoning) return;
   const price = count===10?1440:160;
@@ -500,12 +513,9 @@ function pull(count) {
     const tier = summonTier(Math.random(),state.pity);
     const pool = heroes.filter(hero=>hero.tier===tier);
     const hero = pool[Math.floor(Math.random()*pool.length)];
-    const duplicate = !!state.owned[hero.id];
     state.pity = tier==='SSR'?0:state.pity+1;
     state.pulls++;
-    if (duplicate) state.owned[hero.id].shards += 2;
-    else state.owned[hero.id]={level:Math.min(20,state.level),rank:1,stars:tier==='SSR'?4:tier==='SR'?3:2,shards:0,gear:{}};
-    results.push({hero,duplicate});
+    results.push(awardHero(hero));
   }
   update();
   summoning = true;
@@ -547,7 +557,10 @@ function rewards(index,firstClear) {
 }
 function rewardPills(reward) {
   const material = materials[reward.stage.preferred];
-  return `<div class="reward-pills"><span>${icon(material.icon,19)} ${material.name} +${reward.quantity}</span><span>${icon('coin',19)} ${fmt(reward.gold)}</span><span>${icon('gem',19)} ${reward.gems}</span></div>`;
+  return `<div class="reward-pills"><span>${icon(material.icon,19)} ${material.name} +${reward.quantity}</span><span>${icon('coin',19)} ${fmt(reward.gold)}</span><span>${icon('gem',19)} ${reward.gems}</span>${reward.recruit?`<span>${icon('cards',19)} ${recruitMessage(reward.recruit)}</span>`:''}</div>`;
+}
+function recruitMessage({hero,duplicate}) {
+  return duplicate?`${hero.name} · เศษตัวละคร +2`:`${hero.name} (Common) เข้าร่วมทีม`;
 }
 function farmDialog(index) {
   if (!activeTeam().length) return notify('จัดทีมก่อนเริ่มฟาร์ม');
@@ -557,6 +570,7 @@ function farmDialog(index) {
   openDialog('ฟาร์มวัตถุดิบ',`
     <div class="farm-banner" data-farm-index="${index}"><span class="chapter-label"><span>◆</span> ด่าน ${stage.code}</span><h3>${stage.title}</h3><p>วัตถุดิบหลัก · ${materials[stage.preferred].name}</p></div>
     <p class="dialog-copy">${qualified?'ใช้พลังงาน 4 ต่อรอบ · ฟาร์มต่อเนื่องจะหยุดเมื่อพลังงานหมด':'ผ่านด่านนี้หนึ่งครั้งเพื่อเปิดฟาร์ม'} </p>
+    ${stage.number!==10?`<p class="dialog-copy">โอกาสได้ตัวละคร Common ${commonFarmDropRate*100}% ต่อรอบ · ตัวซ้ำรับเศษตัวละคร 2 ชิ้น</p>`:''}
     ${farmTimer?.result && active?rewardPills(farmTimer.result):''}
     <div class="dialog-actions">
       ${qualified?action('farm-once','ฟาร์ม 1 รอบ · 4','bolt','secondary',`data-stage="${index}" ${active?'disabled':''}`):action('battle-start','เข้าสู่การต่อสู้','swords','primary',`data-stage="${index}"`)}
@@ -581,13 +595,16 @@ function farmTick(index,continuous) {
   }
   state.energy -= 4;
   const reward = rewards(index,false);
+  if (reward.stage.number!==10 && Math.random()<commonFarmDropRate) {
+    reward.recruit = awardHero(commonFarmPool[Math.floor(Math.random()*commonFarmPool.length)]);
+  }
   if (continuous) farmTimer.result = reward;
   update();
   if (continuous && dialog.open && dialog.querySelector(`[data-farm-index="${index}"]`)) farmDialog(index);
   else if (!continuous) {
     openDialog('ฟาร์มสำเร็จ',`<div class="reward-medal">${icon('bag',40)}</div>${rewardPills(reward)}<div class="dialog-actions center">${action('farm-once','ฟาร์มอีกครั้ง','bolt','primary',`data-stage="${index}"`)}${action('farm','ตั้งค่าการฟาร์ม',null,'secondary',`data-stage="${index}"`)}</div>`);
   }
-  notify('ได้รับ '+materials[reward.stage.preferred].name+' ×'+reward.quantity);
+  notify(reward.recruit?recruitMessage(reward.recruit):'ได้รับ '+materials[reward.stage.preferred].name+' ×'+reward.quantity);
 }
 function startFarm(index) {
   if (state.energy<4) return notify('พลังงานไม่พอ');
