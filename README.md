@@ -1,7 +1,13 @@
 # Craft & Conflict
 
-Craft & Conflict is a browser-based party RPG.
+เปิด index.html โดยตรง หรือรัน `node server.mjs` แล้วเปิด http://localhost:5173
 
-## Run locally
+- `node test.mjs` ตรวจระบบสู้ การอัปเกรด การบันทึก และไฟล์ภาพ
+- `node bundle.mjs` สร้าง Craft-and-Conflict.html สำหรับเล่นออฟไลน์
+- เกมใช้ localStorage แยกตามเบราว์เซอร์และที่อยู่ที่เปิดเกม
+- archive/ เก็บโปรเจกต์เดิมทั้งหมด เกมใหม่ไม่เรียกไฟล์จากโฟลเดอร์นี้
+- ใบอนุญาตฟอนต์ Kanit, Cinzel และไอคอน Lucide อยู่ใน assets/
 
-With Node.js installed, run `node server.mjs` from the checkout that contains the game, then open [localhost:3000](http://localhost:3000).
+เริ่มจากผจญภัยหรือทดลองทีมในลานประลอง เลือกตำแหน่งในหน้าจัดทีมแล้วเลือกยูนิตเพื่อสลับ ผู้ช่วยมอบบัฟตั้งแต่ต้นและลงแทนเพื่อนที่ล้มคนแรก ยูนิตใช้ท่าไม้ตายเมื่อพลังเต็ม 100 หากยังไม่เต็มจะใช้สกิลเฉพาะเมื่อพร้อมทุก 3 รอบ ระหว่างนั้นจะโจมตีปกติ
+
+การอัญเชิญซ้ำให้ 10 เศษ ใช้ 10 เศษเพิ่ม 1 ดาว สูงสุด 30 ดาว ดาวละ 10 เลเวล

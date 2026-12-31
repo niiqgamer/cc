@@ -1,45 +1,22 @@
-import { createServer } from 'node:http';
-import { readFile, readdir } from 'node:fs/promises';
-import { extname } from 'node:path';
-
-const publicFiles = new Set(['index.html', 'styles.css', 'game.js', 'data.js', 'icons.js']);
-const assets = await readdir(new URL('./assets/', import.meta.url), { withFileTypes: true });
-for (const asset of assets) {
-  if (asset.isFile()) publicFiles.add('assets/' + asset.name);
-}
-const contentTypes = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.webp': 'image/webp',
-  '.ttf': 'font/ttf',
-  '.txt': 'text/plain; charset=utf-8'
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+const types = {
+  html: "text/html; charset=utf-8",
+  css: "text/css",
+  js: "text/javascript",
+  webp: "image/webp",
+  woff2: "font/woff2",
 };
-const port = Number(process.env.PORT || 3000);
-
-createServer(async (request, response) => {
-  if (!['GET', 'HEAD'].includes(request.method)) {
-    response.writeHead(405, { Allow: 'GET, HEAD' }).end();
-    return;
-  }
-  const pathname = new URL(request.url, 'http://localhost').pathname;
-  const file = pathname === '/' ? 'index.html' : pathname.slice(1);
-  if (!publicFiles.has(file)) {
-    response.writeHead(404).end();
-    return;
-  }
+createServer(async (req, res) => {
+  let path = req.url.split("?")[0].slice(1) || "index.html";
   try {
-    const contents = await readFile(new URL(file, import.meta.url));
-    response.writeHead(200, {
-      'Content-Type': contentTypes[extname(file)],
-      'Content-Length': contents.byteLength,
-      'Cache-Control': 'no-cache',
-      'X-Content-Type-Options': 'nosniff'
-    });
-    response.end(request.method === 'HEAD' ? undefined : contents);
+    if (!/^(index.html|style.css|icons.js|game.js|assets\/[\w.-]+)$/.test(path))
+      throw Error();
+    const data = await readFile(new URL(path, import.meta.url));
+    res.writeHead(200, { "Content-Type": types[path.split(".").pop()] });
+    res.end(data);
   } catch {
-    response.writeHead(500).end();
+    res.writeHead(404);
+    res.end();
   }
-}).listen(port, '0.0.0.0', () => {
-  console.log('Craft & Conflict listening on port ' + port);
-});
+}).listen(Number(process.env.PORT) || 5173, "0.0.0.0");
