@@ -1,5 +1,5 @@
-import {icon} from './icons.js';
-import {elements,heroes,heroMap,portrait,chibi,formations,materials,recipes,stageInfo,readState,storageKey,skillsByHero,skillLabels,skillDescription,resonancesByHero,summonRates,summonTier} from './data.js';
+(() => {
+'use strict';
 
 const state = readState();
 const main = document.querySelector('#main');
@@ -10,7 +10,7 @@ const toast = document.querySelector('#toast');
 const fmt = value => Math.floor(value).toLocaleString('en-US');
 const nav = [
   ['campaign','swords','ตะลุยด่าน'],['team','users','จัดทีม'],['collection','cards','ตัวละคร'],
-  ['summon','spark','อัญเชิญ'],['forge','hammer','โรงตีเหล็ก'],['inventory','bag','คลังเก็บของ']
+  ['summon','crane','อัญเชิญ'],['forge','hammer','โรงตีเหล็ก'],['inventory','bag','คลังเก็บของ']
 ];
 const labels = Object.fromEntries(nav.map(([page,,label])=>[page,label]));
 const limits = {energy:120,assist:50};
@@ -68,14 +68,14 @@ function update() { save(); render(); }
 function chrome() {
   const destinations = [
     ['campaign','swords','ผจญภัย','#f8c370'],['team','users','จัดทีม','#69d6bd'],['collection','cards','ตัวละคร','#9ebaff'],
-    ['summon','spark','อัญเชิญ','#d0a6ff'],['forge','hammer','โรงตีเหล็ก','#ffae8e'],['inventory','bag','คลัง','#8ee2dc']
+    ['summon','crane','อัญเชิญ','#d0a6ff'],['forge','hammer','โรงตีเหล็ก','#ffae8e'],['inventory','bag','คลัง','#8ee2dc']
   ];
   dock.innerHTML = destinations.map(([key,glyph,label,color])=>`<button class="game-tile ${page===key?'active':''}" data-action="page" data-page="${key}" ${page===key?'aria-current="page"':''} style="--tile:${color}"><span class="tile-emblem">${icon(glyph,24)}</span><strong>${label}</strong></button>`).join('');
   topbar.innerHTML = `
     <button class="profile adventurer" data-action="profile">
-      <span class="avatar"><img src="assets/hero-0.webp" alt=""></span><span class="profile-info"><strong>นักผจญภัย</strong><small>LV. ${state.level}</small><i><b style="width:${state.xp}%"></b></i></span>
+      <span class="avatar"><img src="assets/paper-nyx-card.webp" alt=""></span><span class="profile-info"><strong>นักผจญภัย</strong><small>LV. ${state.level}</small><i><b style="width:${state.xp}%"></b></i></span>
     </button>
-    <button class="game-logo" data-action="page" data-page="campaign" aria-label="Craft & Conflict"><span>${icon('swords',23)}</span><strong>Craft <b>&amp;</b> Conflict</strong></button>
+    <button class="game-logo" data-action="page" data-page="campaign" aria-label="Craft & Conflict"><span>${icon('crane',26)}</span><strong>Craft <b>&amp;</b> Conflict</strong></button>
     <div class="wallet">
       <button class="wallet-item energy" data-action="energy" title="พลังงาน">${icon('bolt',18)}<b>${state.energy}<em>/${limits.energy}</em></b><span class="wallet-plus">+</span></button>
       <button class="wallet-item gold" data-action="page" data-page="inventory" title="ทอง">${icon('coin',18)}<b>${fmt(state.gold)}</b></button>
@@ -141,7 +141,7 @@ function heroCard(id, option={}) {
       <span class="tier">${hero.tier}</span><span class="element" title="${element.name}">${icon(element.icon,17)}</span>
       ${owned?`<span class="card-level">Lv. ${owned.level}</span>`:''}
     </span>
-    <span class="hero-info"><span class="stars">${owned?'★'.repeat(owned.stars):'◇'}</span><strong>${hero.name}</strong><small>${hero.role}<b>${owned?`ขั้น ${owned.rank}`:'ยังไม่มี'}</b></small>
+    <span class="hero-info"><span class="stars">${owned?icon('star','1em').repeat(owned.stars):icon('gem','1em')}</span><strong>${hero.name}</strong><small>${hero.role}<b>${owned?`ขั้น ${owned.rank}`:'ยังไม่มี'}</b></small>
     <span class="card-stats"><span title="พลังโจมตี">${icon('sword',12)} ${fmt(values.attack)}</span><span title="ความเร็ว">${icon('bolt',12)} ${hero.speed}</span></span></span>
     </button>`;
 }
@@ -159,7 +159,7 @@ function campaign() {
   return `
     <section class="adventure">
       <div class="quest">
-        <div class="quest-kicker"><span>✦</span> บทที่ ${String(stage.chapter).padStart(2,'0')} <span>✦</span></div>
+        <div class="quest-kicker"><span>${icon('spark',12)}</span> บทที่ ${String(stage.chapter).padStart(2,'0')} <span>${icon('spark',12)}</span></div>
         <h1>${stage.chapterName}</h1>
         <p>${stage.bright?'เส้นทางใหม่เริ่มต้นที่นี่ ออกสำรวจอาณาจักรเอเธอร์':'ตามหาต้นตอของรอยแยกที่กลืนกินอาณาจักรเอเธอร์'}</p>
         <div class="quest-route"><span class="route-emblem">${icon('map',21)}</span><div><small>ด่าน ${stage.code}</small><strong>${stage.title}</strong></div><button class="route-map" data-action="map" aria-label="เปิดแผนที่ด่าน">${icon('chevron',19)}</button></div>
@@ -213,8 +213,8 @@ function summon() {
   return `
     ${heading('SUMMON','อัญเชิญ','เรียกนักรบจากรอยแยก ตัวละครที่ซ้ำจะกลายเป็นเศษสำหรับอัปดาว')}
     <div class="summon-banner">
-      <div class="summon-art"><img src="assets/hero-0.webp" alt=""><img src="assets/hero-8.webp" alt=""><img src="assets/hero-10.webp" alt=""></div>
-      <div class="summon-content"><div class="chapter-label"><span>◆</span> ตู้ถาวร</div><h2>พันธสัญญาแห่งดวงดาว</h2><p>อัญเชิญได้ทุกเผ่า · การันตีตัวละคร SSR ภายใน 20 ครั้ง</p>
+      <div class="summon-art"><img src="assets/paper-nyx-card.webp" alt=""><img src="assets/paper-astra-card.webp" alt=""><img src="assets/paper-sola-card.webp" alt=""></div>
+      <div class="summon-content"><div class="chapter-label"><span>${icon('gem',13)}</span> ตู้ถาวร</div><h2>พันธสัญญาแห่งดวงดาว</h2><p>อัญเชิญได้ทุกเผ่า · การันตีตัวละคร SSR ภายใน 20 ครั้ง</p>
       <div class="pity"><div><span>การันตี SSR</span><strong>${state.pity} / 20</strong></div><div class="progress-track"><i style="width:${state.pity*5}%"></i></div></div>
       <div class="hero-actions">${action('pull','อัญเชิญ 1 ครั้ง · 160','gem','glass','data-count="1"')}${action('pull','อัญเชิญ 10 ครั้ง · 1,440','spark','primary','data-count="10"')}</div><button class="text-button" data-action="rates">ดูอัตราการอัญเชิญ ${icon('chevron',14)}</button></div>
     </div>`;
@@ -314,9 +314,7 @@ const skillGlyph = {basic:'sword',heal:'plus',guard:'shield',freeze:'snow',area:
 let heroDemoRun = 0;
 
 function skillIcon(skill,size) {
-  return skill.icon
-    ? `<img class="skill-art" src="${skill.icon}" width="${size}" height="${size}" alt="">`
-    : icon(skillGlyph[skill.type],size);
+  return icon(skillGlyph[skill.type],size);
 }
 
 function gearSocket(hero,unit,slot,glyph) {
@@ -345,15 +343,15 @@ function heroDialog(id) {
           <div class="showcase-arena" data-hero="${id}">
             <strong>${icon('target',13)} ทดลองสกิล</strong>
             <div class="arena-ring"></div>
-            <i class="unit-sprite demo-unit ${chibi(hero)?'individual-sprite':''}" style="${heroSpriteStyle(hero,true)}" aria-hidden="true"></i>
-            <i class="unit-sprite demo-dummy" style="--sprite-x:5;--sprite-y:0" aria-hidden="true"></i>
+            <i class="unit-sprite demo-unit individual-sprite" style="${heroSpriteStyle(hero)}" aria-hidden="true"></i>
+            <i class="unit-sprite demo-dummy" style="--sprite-x:0;--sprite-y:0" aria-hidden="true"></i>
             <div class="showcase-demo-effects"></div>
             <small class="demo-message" role="status">เลือกท่าด้านล่าง</small>
           </div>
         </section>
         <aside class="showcase-info">
           <div class="hero-insignia"><span>${icon(element.icon,19)} ${element.name}</span><b>${hero.tier}</b></div>
-          <div class="showcase-name"><h3>${hero.name}</h3><p>${hero.title}</p><div class="showcase-race">${hero.race} <i></i> ${hero.role}</div>${unit?`<span class="showcase-stars" aria-label="${unit.stars} ดาว">${'★'.repeat(unit.stars)}${'☆'.repeat(6-unit.stars)}</span>`:''}</div>
+          <div class="showcase-name"><h3>${hero.name}</h3><p>${hero.title}</p><div class="showcase-race">${hero.race} <i></i> ${hero.role}</div>${unit?`<span class="showcase-stars" aria-label="${unit.stars} ดาว">${icon('star','1em').repeat(unit.stars)}${icon('emptyStar','1em').repeat(6-unit.stars)}</span>`:''}</div>
           <div class="showcase-stats">
             <span>${icon('sword',18)}<b>${fmt(values.attack)}</b><small>โจมตี</small></span>
             <span>${icon('plus',18)}<b>${fmt(values.hp)}</b><small>พลังชีวิต</small></span>
@@ -374,7 +372,7 @@ function heroDialog(id) {
       </div>
       <section class="showcase-skills" aria-label="สกิลตัวละคร">
         <div class="showcase-skill-list">${skills.map((skill,index)=>`<button class="showcase-skill" data-action="hero-demo" data-id="${id}" data-skill="${index}" aria-pressed="${index===0}" title="${skillDescription(skill)}">
-          <span class="skill-emblem">${skillIcon(skill,21)}</span><span><small>${skillLabels[index]} · ${skill.cooldown?'CD '+skill.cooldown:'พร้อมทุกเทิร์น'}</small><strong>${skill.name}</strong></span><i>▶</i>
+          <span class="skill-emblem">${skillIcon(skill,21)}</span><span><small>${skillLabels[index]} · ${skill.cooldown?'CD '+skill.cooldown:'พร้อมทุกเทิร์น'}</small><strong>${skill.name}</strong></span><i>${icon('chevron',12)}</i>
         </button>`).join('')}</div>
         <p class="showcase-description">${skillDescription(skills[0])}</p>
       </section>
@@ -568,7 +566,7 @@ function farmDialog(index) {
   const qualified = index<=state.cleared;
   const active = farmTimer?.index===index;
   openDialog('ฟาร์มวัตถุดิบ',`
-    <div class="farm-banner" data-farm-index="${index}"><span class="chapter-label"><span>◆</span> ด่าน ${stage.code}</span><h3>${stage.title}</h3><p>วัตถุดิบหลัก · ${materials[stage.preferred].name}</p></div>
+    <div class="farm-banner" data-farm-index="${index}"><span class="chapter-label"><span>${icon('gem',13)}</span> ด่าน ${stage.code}</span><h3>${stage.title}</h3><p>วัตถุดิบหลัก · ${materials[stage.preferred].name}</p></div>
     <p class="dialog-copy">${qualified?'ใช้พลังงาน 4 ต่อรอบ · ฟาร์มต่อเนื่องจะหยุดเมื่อพลังงานหมด':'ผ่านด่านนี้หนึ่งครั้งเพื่อเปิดฟาร์ม'} </p>
     ${stage.number!==10?`<p class="dialog-copy">โอกาสได้ตัวละคร Common ${commonFarmDropRate*100}% ต่อรอบ · ตัวซ้ำรับเศษตัวละคร 2 ชิ้น</p>`:''}
     ${farmTimer?.result && active?rewardPills(farmTimer.result):''}
@@ -618,9 +616,9 @@ const living = units => units.filter(unit=>unit.hp>0);
 const totalHp = units => units.reduce((sum,unit)=>sum+unit.hp,0);
 const skillWait = (unit,index=1) => Math.max(0,unit.readyAt[index]-unit.turns);
 const enemyRoster = [
-  {id:'beast',name:'อสูรรอยแยก',day:'สไลม์มงกุฎ',sprite:5,speed:70,x:81,y:62,power:1},
-  {id:'gargoyle',name:'การ์กอยล์',day:'นกปุยฟ้า',sprite:6,speed:105,x:66,y:39,power:.72},
-  {id:'wolf',name:'หมาป่าผลึก',day:'เห็ดเด้งดึ๋ง',sprite:7,speed:84,x:66,y:83,power:.82}
+  {id:'beast',name:'อสูรรอยแยก',day:'สไลม์มงกุฎ',sprite:0,speed:70,x:81,y:62,power:1},
+  {id:'gargoyle',name:'การ์กอยล์',day:'นกปุยฟ้า',sprite:1,speed:105,x:66,y:39,power:.72},
+  {id:'wolf',name:'หมาป่าผลึก',day:'เห็ดเด้งดึ๋ง',sprite:2,speed:84,x:66,y:83,power:.82}
 ];
 
 function startBattle(index) {
@@ -634,7 +632,7 @@ function startBattle(index) {
     if (!id) return [];
     const [row,lane] = formation.points[slot];
     const values = stats(id);
-    return [{id,name:heroMap[id].name,speed:heroMap[id].speed,slot,row,x:43-row*10,y:61+(lane-1)*22+row*1.5,hp:values.hp,max:values.hp,values,turns:0,readyAt:[0,0,0]}];
+    return [{id,name:heroMap[id].name,speed:heroMap[id].speed,slot,row,x:46-row*12.5,y:61+(lane-1)*22+row*1.5,hp:values.hp,max:values.hp,values,turns:0,readyAt:[0,0,0]}];
   });
   const supportHp = assists.reduce((total,id)=>total+stats(id).hp*.18,0);
   const baseHp = totalHp(team);
@@ -826,12 +824,8 @@ async function takeTurn(index=0,expectedId) {
   showBattleTurn(current);
 }
 
-function heroSpriteStyle(hero,bright) {
-  const spritePath = chibi(hero);
-  if (spritePath) return `--chibi:url('${spritePath}')`;
-  const sprite = hero.art<5?hero.art:hero.art+3;
-  const row = Math.floor(sprite/8)+(bright && sprite<8?0:1);
-  return `--sprite-x:${sprite%8};--sprite-y:${row}`;
+function heroSpriteStyle(hero) {
+  return `--chibi:url('${chibi(hero)}')`;
 }
 
 function battleUnit(unit, kind, current) {
@@ -840,7 +834,7 @@ function battleUnit(unit, kind, current) {
   const hero = enemy?null:heroMap[unit.id];
   const element = enemy?{color:'#ff8ca7',icon:'eye'}:elements[hero.element];
   const name = enemy?unit.name:hero.name;
-  const spriteStyle = enemy?`--sprite-x:${unit.sprite};--sprite-y:${current.stage.bright?0:1}`:heroSpriteStyle(hero,current.stage.bright);
+  const spriteStyle = enemy?`--sprite-x:${unit.sprite};--sprite-y:${current.stage.bright?0:1}`:heroSpriteStyle(hero);
   const knockedOut = !support && unit.hp===0;
   const move = current.moves?.find(item=>item.actor.id===unit.id);
   const active = current.actor.id===unit.id;
@@ -849,7 +843,7 @@ function battleUnit(unit, kind, current) {
   const attributes = `class="field-unit ${kind} ${knockedOut?'fallen':''} ${actorClass} ${active?'on-turn':''} ${unit.frozen?'frozen':''} ${effect?'affected '+effect.type:''}"
     data-unit="${unit.id}" style="--x:${unit.x}%;--y:${unit.y}%;--element:${element.color};${spriteStyle};--depth:${Math.round(unit.y)}"
     aria-label="${name}${support?' ผู้ช่วย':' พลังชีวิต '+fmt(unit.hp)+' จาก '+fmt(unit.max)}"`;
-  const content = `<span class="unit-figure"><span class="unit-shadow"></span><span class="unit-sprite ${hero&&chibi(hero)?'individual-sprite':''}"></span></span>
+  const content = `<span class="unit-figure"><span class="unit-shadow"></span><span class="unit-sprite ${hero?'individual-sprite':''}"></span></span>
     <span class="unit-caption">${support?`<small>${icon('spark',10)} ผู้ช่วย</small>`:`<span class="unit-hp"><i style="width:${unit.hp/unit.max*100}%"></i></span>`}<strong>${name}</strong></span>`;
   if (kind==='ally') {
     const cooldown = skillWait(unit);
@@ -938,7 +932,7 @@ const handlers = {
   close:closeDialog,
   settings:()=>openDialog('ตั้งค่า',`<div class="item-row"><span class="item-icon">${icon('settings',20)}</span><span><strong>เสียงเอฟเฟกต์</strong><small>ใช้กับการอัญเชิญและการต่อสู้</small></span>${action('sound',state.sound?'เปิดอยู่':'ปิดอยู่',null,state.sound?'primary':'secondary')}</div>`),
   sound:()=>{state.sound=!state.sound;update();handlers.settings();if(state.sound)playSound('click');},
-  profile:()=>openDialog('นักผจญภัย',`<div class="profile-detail"><img src="assets/hero-0.webp" alt=""><div><h3>เลเวล ${state.level}</h3><p>ประสบการณ์ ${state.xp} / 100</p><div class="progress-track"><i style="width:${state.xp}%"></i></div></div></div><p class="dialog-copy">ผ่านด่านและฟาร์มเพื่อเก็บประสบการณ์ ผู้ช่วยทั้ง 2 ช่องเปิดเมื่อถึงเลเวล 50</p>`),
+  profile:()=>openDialog('นักผจญภัย',`<div class="profile-detail"><img src="assets/paper-nyx-card.webp" alt=""><div><h3>เลเวล ${state.level}</h3><p>ประสบการณ์ ${state.xp} / 100</p><div class="progress-track"><i style="width:${state.xp}%"></i></div></div></div><p class="dialog-copy">ผ่านด่านและฟาร์มเพื่อเก็บประสบการณ์ ผู้ช่วยทั้ง 2 ช่องเปิดเมื่อถึงเลเวล 50</p>`),
   energy:()=>openDialog('พลังงาน',`<p class="dialog-copy">พลังงานปัจจุบัน ${state.energy} / ${limits.energy} · การต่อสู้ใช้ 6 และการฟาร์มใช้ 4 ต่อรอบ</p><div class="dialog-actions">${action('refill','เติม 40 พลังงาน · 40 เพชร','bolt','primary',state.energy>=limits.energy?'disabled':'')}${action('rest','พักแรม +12 พลังงาน',null,'secondary',state.energy>=12?'disabled':'')}</div><p class="panel-note">พักแรมได้เมื่อพลังงานต่ำกว่า 12</p>`),
   refill:()=>{if(state.gems<40)return notify('เพชรไม่พอ');if(state.energy>=limits.energy)return;state.gems-=40;state.energy=Math.min(limits.energy,state.energy+40);update();handlers.energy();},
   rest:()=>{if(state.energy>=12)return;state.energy+=12;update();handlers.energy();},
@@ -984,3 +978,5 @@ document.addEventListener('click',event=>{
   handlers[target.dataset.action]?.(target.dataset);
 });
 render();
+
+})();
