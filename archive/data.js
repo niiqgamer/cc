@@ -1,4 +1,5 @@
-export const elements = {
+'use strict';
+const elements = {
   void: {name:'ความมืด',icon:'moon',color:'#c49bff'},
   fire: {name:'ไฟ',icon:'fire',color:'#ff9b70'},
   frost: {name:'น้ำแข็ง',icon:'snow',color:'#8bcfff'},
@@ -56,10 +57,10 @@ const commonHeroes = commonRoster.map(({moves,...hero})=>{
   const [skill,type,,cooldown] = moves[1];
   return {...hero,tier:'C',skill,type,cooldown};
 });
-export const heroes = [...veteranHeroes,...commonHeroes];
-export const heroMap = Object.fromEntries(heroes.map(hero => [hero.id,hero]));
-export const summonRates = {SSR:7,SR:29,R:34,C:30};
-export function summonTier(roll,pity) {
+const heroes = [...veteranHeroes,...commonHeroes];
+const heroMap = Object.fromEntries(heroes.map(hero => [hero.id,hero]));
+const summonRates = {SSR:7,SR:29,R:34,C:30};
+function summonTier(roll,pity) {
   if (pity>=19) return 'SSR';
   let cumulative = 0;
   for (const [tier,rate] of Object.entries(summonRates)) {
@@ -68,11 +69,11 @@ export function summonTier(roll,pity) {
   }
   return 'C';
 }
-export function portrait(hero) {
-  return hero.tier==='C'?'assets/common-'+hero.id+'-card.webp':'assets/hero-'+hero.art+'.webp';
+function portrait(hero) {
+  return 'assets/paper-'+hero.id+'-card.webp';
 }
-export function chibi(hero) {
-  return hero.tier==='C'?'assets/common-'+hero.id+'-chibi.webp':null;
+function chibi(hero) {
+  return 'assets/paper-'+hero.id+'.webp';
 }
 
 const basicNames = {
@@ -95,18 +96,18 @@ const secondSkills = {
   sola:{name:'พรแห่งทอแสง',type:'heal',power:.34,cooldown:5},
   riven:{name:'วงดาบสีชาด',type:'area',power:1.48,cooldown:4}
 };
-export const skillLabels = ['โจมตีปกติ','สกิล 1','สกิล 2'];
-export const skillsByHero = Object.fromEntries(veteranHeroes.map(hero=>[hero.id,[
+const skillLabels = ['โจมตีปกติ','สกิล 1','สกิล 2'];
+const skillsByHero = Object.fromEntries(veteranHeroes.map(hero=>[hero.id,[
   {name:basicNames[hero.id],type:'basic',power:1.15,cooldown:0},
   {name:hero.skill,type:hero.type,power:primaryPower[hero.type],cooldown:hero.cooldown},
   secondSkills[hero.id]
 ]]));
 for (const {id,moves} of commonRoster) {
-  skillsByHero[id] = moves.map(([name,type,power,cooldown],index)=>({
-    name,type,power,cooldown,icon:'assets/common-'+id+'-skill-'+index+'.webp'
+  skillsByHero[id] = moves.map(([name,type,power,cooldown])=>({
+    name,type,power,cooldown
   }));
 }
-export function skillDescription(skill) {
+function skillDescription(skill) {
   if (skill.type==='heal') return 'ฟื้นพลังชีวิตทีม '+Math.round(skill.power*100)+'% ของพลังชีวิตสูงสุด';
   if (skill.type==='guard') return 'ลดความเสียหายที่ทีมได้รับ 55% เป็นเวลา '+skill.power+' ครั้ง';
   if (skill.type==='freeze') return 'โจมตีหนึ่งเป้าหมาย '+Math.round(skill.power*100)+'% ของพลังโจมตี และลดความเสียหายจากการโจมตีครั้งถัดไปของเป้าหมาย 57%';
@@ -122,29 +123,29 @@ const resonancePairs = [
   ['auren','sola','revive',40], ['mord','astra','revive',30],
   ['vela','bolt','revive',35], ['ember','riven','revive',30]
 ];
-export const resonancesByHero = Object.fromEntries(heroes.map(hero=>[hero.id,
+const resonancesByHero = Object.fromEntries(heroes.map(hero=>[hero.id,
   resonancePairs.flatMap(([a,b,type,percent])=>a===hero.id||b===hero.id?[{partner:a===hero.id?b:a,type,percent}]:[])
 ]));
 
-export const formations = [
+const formations = [
   {id:'vanguard', name:'แนวหน้า', english:'VANGUARD', bonus:'เกราะทีม +15%', effect:'guard', points:[[0,1],[1,0],[1,2],[2,0],[2,2]]},
   {id:'wedge', name:'หัวหอก', english:'SPEARHEAD', bonus:'โจมตี +14%', effect:'attack', points:[[0,1],[1,0],[1,2],[2,1],[3,1]]},
   {id:'bastion', name:'ปราการ', english:'BASTION', bonus:'พลังชีวิต +22%', effect:'health', points:[[0,0],[0,2],[1,1],[2,0],[2,2]]},
   {id:'arcane', name:'วงเวท', english:'ARCANE CIRCLE', bonus:'พลังสกิล +25%', effect:'skill', points:[[1,1],[0,1],[1,0],[1,2],[2,1]]}
 ];
 
-export const materials = {
+const materials = {
   ore:{name:'แร่เหล็กดำ',icon:'gem',color:'#9ba9d1'},
   crystal:{name:'ผลึกรอยแยก',icon:'spark',color:'#c695ff'},
   ember:{name:'สะเก็ดอัคคี',icon:'fire',color:'#ff9d74'}
 };
-export const recipes = [
+const recipes = [
   {id:'blade',name:'ดาบรอยแยก',slot:'มือ',icon:'sword',attack:240,hp:0,chance:0,cost:{ore:12,crystal:6},gold:1600},
   {id:'plate',name:'เกราะเหล็กดำ',slot:'เกราะ',icon:'shield',attack:0,hp:880,chance:0,cost:{ore:18,ember:5},gold:1900},
   {id:'relic',name:'หัวใจแห่งสุริยัน',slot:'เครื่องราง',icon:'sun',attack:125,hp:420,chance:0.1,cost:{ore:7,crystal:12,ember:9},gold:2800}
 ];
 
-export const chapterNames = ['ทุ่งลมอุ่น','ป่าละอองดาว','ป้อมเมฆสีคราม','รอยแยกแห่งเงามืด','มหาวิหารสุริยัน','ทะเลดวงดาว'];
+const chapterNames = ['ทุ่งลมอุ่น','ป่าละอองดาว','ป้อมเมฆสีคราม','รอยแยกแห่งเงามืด','มหาวิหารสุริยัน','ทะเลดวงดาว'];
 const stages = [
   ['ประตูหมู่บ้าน','เนินกังหัน','ทุ่งดอกแก้ว','สะพานสายรุ้ง','ตลาดชายแดน','อุโมงค์กระต่าย','ธารอุ่น','สวนรวงทอง','ค่ายบนเนิน','ประตูทุ่งตะวัน'],
   ['ทางเข้าป่า','ลำธารมรกต','พงหนาม','หนองแสงจันทร์','ป่าหมอก','ดงเห็ดเรืองแสง','รากไม้โบราณ','หุบผาเอลฟ์','บึงสนธยา','ต้นไม้โลก'],
@@ -153,7 +154,7 @@ const stages = [
   ['บันไดแสง','ลานอธิษฐาน','ระเบียงเทพ','ห้องกระจก','ม่านอรุณ','แท่นบูชา','โคมแห่งรุ่งเช้า','บัลลังก์ทอง','วิหารชั้นใน','แกนสุริยัน'],
   ['ชายฝั่งดวงดาว','ท่าเรืออวกาศ','สะพานดาวหาง','อ่าวเนบิวลา','ป่าคริสตัล','ซากยานสำรวจ','ดวงจันทร์หลงทาง','ท้องทะเลแรงโน้มถ่วง','ขอบจักรวาล','บัลลังก์ดวงดาว']
 ];
-export function stageInfo(index) {
+function stageInfo(index) {
   const chapter = Math.floor(index/10) + 1;
   const number = index%10 + 1;
   const region = (chapter-1)%chapterNames.length;
@@ -172,8 +173,8 @@ const initialState = {
     auren:{level:21,rank:2,stars:3,shards:1,gear:{}}
   }
 };
-export const storageKey = 'craft-conflict-v1';
-export function readState() {
+const storageKey = 'craft-conflict-v1';
+function readState() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
     if (saved && saved.owned && saved.team) return {...structuredClone(initialState),...saved};
