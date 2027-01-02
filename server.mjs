@@ -5,12 +5,13 @@ const types = {
   css: "text/css",
   js: "text/javascript",
   webp: "image/webp",
+  wav: "audio/wav",
   woff2: "font/woff2",
 };
 createServer(async (req, res) => {
   let path = req.url.split("?")[0].slice(1) || "index.html";
   try {
-    if (!/^(index.html|style.css|icons.js|game.js|assets\/[\w.-]+)$/.test(path))
+    if (!/^(index\.html|style\.css|icons\.js|paper\.js|fortune\.js|game\.js|assets\/[\w.-]+)$/.test(path))
       throw Error();
     const data = await readFile(new URL(path, import.meta.url));
     res.writeHead(200, { "Content-Type": types[path.split(".").pop()] });

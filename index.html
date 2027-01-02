@@ -10,10 +10,19 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <div id="fortune" role="progressbar" aria-label="กำลังโหลดเกม" aria-valuenow="0">
+      <canvas aria-hidden="true"></canvas>
+      <div class="fortuneLabel">Craft <em>&amp;</em> Conflict
+        <div class="fortuneTrack"></div>
+        <span>0%</span>
+      </div>
+    </div>
     <main id="game"></main>
     <dialog></dialog>
     <aside role="status"></aside>
     <script src="icons.js"></script>
+    <script src="paper.js"></script>
     <script src="game.js"></script>
+    <script src="fortune.js"></script>
   </body>
 </html>

@@ -5,7 +5,7 @@ const data = Object.fromEntries(
   files
     .filter((f) => !f.endsWith(".txt"))
     .map((f) => {
-      const type = f.endsWith("woff2") ? "font/woff2" : "image/webp";
+      const type = f.endsWith(".wav") ? "audio/wav" : f.endsWith("woff2") ? "font/woff2" : "image/webp";
       return [
         "assets/" + f,
         "data:" +

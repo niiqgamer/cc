@@ -130,6 +130,9 @@ function resources() {
 }
 function lobby() {
   modal.close();
+  renderCity();
+}
+function renderCity() {
   main.innerHTML = `<section class="city">
 <header>${btn(art(S.team[0]) + `<span>Valkyrie<small>Lv. ${1 + Math.floor(S.won / 5)} <progress value="${(S.won % 5) + 1}" max="5"></progress></small></span>`, "profile()", "profile")}
 <div class="logo">Craft <em>&</em> Conflict<div>◆</div></div>
@@ -158,13 +161,26 @@ ${btn(icon("swords") + "<span>ผจญภัย<small>ด่านที่ " +
 }
 function panel(title, content, back = "", cls = "") {
   document.body.append($("aside"));
-  modal.className = cls;
-  modal.innerHTML = `<div class="bar">${back ? btn(icon("chevron-left"), back) : ""}<h2>${title}</h2>${btn(icon("x"), "modal.close()")}</div><article>${content}</article>`;
-  if (!modal.open) modal.showModal();
-  modal.scrollTop = 0;
+  function show() {
+    if (!B && $(".field")) renderCity();
+    modal.className = cls;
+    const body = `<div class="bar">${back ? btn(icon("chevron-left"), back) : ""}<h2>${title}</h2><button aria-label="ปิด" onclick="dismissPanel()">${icon("x")}</button></div><article>${content}</article>`;
+    modal.innerHTML = body;
+    if (!modal.open) modal.showModal();
+    modal.scrollTop = 0;
+  }
+  if (modal.open && modal.querySelector?.("h2")?.textContent === title) show();
+  else paperMotion.fly(show);
+}
+function dismissPanel() {
+  paperMotion.fly(() => modal.close());
 }
 modal.addEventListener("click", (e) => {
-  if (e.target === modal) modal.close();
+  if (e.target === modal) dismissPanel();
+});
+modal.addEventListener("cancel", (e) => {
+  e.preventDefault();
+  dismissPanel();
 });
 function profile() {
   panel(
@@ -216,7 +232,7 @@ function claim(i) {
     S.claims.push(id);
     S.gems += n;
     save();
-    lobby();
+    renderCity();
     quests();
   }
 }
@@ -235,7 +251,7 @@ function exchange() {
   S.gems -= 100;
   S.gold += 5000;
   save();
-  lobby();
+  renderCity();
   shop();
 }
 function bag() {
@@ -308,7 +324,7 @@ function upgrade(i, r) {
     S.gold -= u.lv++ * 100;
   }
   save();
-  lobby();
+  renderCity();
   detail(i, detail.back);
 }
 function team(slot = 0, back = "") {
@@ -336,7 +352,7 @@ function assign(slot, i) {
   if (old >= 0) S.team[old] = S.team[slot];
   S.team[slot] = i;
   save();
-  lobby();
+  renderCity();
   team(slot, team.back);
 }
 function summon(result = []) {
@@ -365,7 +381,7 @@ function pull(n) {
     return [i, duplicate ? "เศษ +10" : "ใหม่!"];
   });
   save();
-  lobby();
+  renderCity();
   summon(results);
 }
 let B, timer;
@@ -377,7 +393,6 @@ function prepare(training) {
   );
 }
 function start(training = false) {
-  modal.close();
   clearTimeout(timer);
   let has = (i) => S.team.includes(i),
     stage = S.stage;
@@ -423,8 +438,10 @@ function start(training = false) {
     has,
     msg: "เริ่มการต่อสู้",
   };
-  draw();
-  schedule(600);
+  paperMotion.fly(() => {
+    modal.close();
+    draw();
+  }, () => schedule(600));
 }
 function schedule(t) {
   clearTimeout(timer);
@@ -560,7 +577,7 @@ function speed() {
 function retreat() {
   clearTimeout(timer);
   B = null;
-  lobby();
+  paperMotion.fly(lobby);
 }
 function finish(win) {
   let { training } = B,
@@ -577,12 +594,11 @@ function finish(win) {
     }
     save();
   }
-  lobby();
   panel(
     win ? "ชัยชนะ" : "พ่ายแพ้",
     art(S.team[0], win ? 7 : 5) +
       `<h3>${training ? "จบการฝึกซ้อม" : "ด่าน " + n + "　" + coin + num(gold) + "　" + jewel + gems}</h3>` +
-      btn("กลับเมือง", "modal.close()") +
+      btn("กลับเมือง", "dismissPanel()") +
       btn(
         training ? "ฝึกอีกครั้ง" : win ? "ด่านถัดไป" : "ลองอีกครั้ง",
         `prepare(${training})`,
