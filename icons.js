@@ -1,51 +1,37 @@
-const icons = {
-  swords:
-    '\n  class="lucide lucide-swords"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="m13 19 6-6" />\n  <path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5" />\n  <path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586" />\n  <path d="m16 16 4 4" />\n  <path d="m19 21 2-2" />\n  <path d="m5 14 4 4" />\n  <path d="m5 21-2-2" />\n  <path d="M7.5 16.5 4 20" />\n</svg>\n',
-  castle:
-    '\n  class="lucide lucide-castle"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M10 5V3" />\n  <path d="M14 5V3" />\n  <path d="M15 21v-3a3 3 0 0 0-6 0v3" />\n  <path d="M18 3v8" />\n  <path d="M18 5H6" />\n  <path d="M22 11H2" />\n  <path d="M22 9v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9" />\n  <path d="M6 3v8" />\n</svg>\n',
-  sparkles:
-    '\n  class="lucide lucide-sparkles"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />\n  <path d="M20 2v4" />\n  <path d="M22 4h-4" />\n  <circle cx="4" cy="20" r="2" />\n</svg>\n',
-  "users-round":
-    '\n  class="lucide lucide-users-round"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M14 21a6 6 0 0 0-12 0" />\n  <path d="M22 17a6 6 0 0 0-6-6 4 4 0 1 0-3.2-6.4" />\n  <circle cx="8" cy="11" r="4" />\n</svg>\n',
-  anvil:
-    '\n  class="lucide lucide-anvil"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M7 10H6a4 4 0 0 1-4-4 1 1 0 0 1 1-1h4" />\n  <path d="M7 5a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1 7 7 0 0 1-7 7H8a1 1 0 0 1-1-1z" />\n  <path d="M9 12v5" />\n  <path d="M15 12v5" />\n  <path d="M5 20a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3 1 1 0 0 1-1 1H6a1 1 0 0 1-1-1" />\n</svg>\n',
-  "book-open-text":
-    '\n  class="lucide lucide-book-open-text"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 5v16" />\n  <path d="M16 13h2" />\n  <path d="M16 9h2" />\n  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />\n  <path d="M6 13h2" />\n  <path d="M6 9h2" />\n</svg>\n',
-  shield:
-    '\n  class="lucide lucide-shield"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />\n</svg>\n',
-  "scroll-text":
-    '\n  class="lucide lucide-scroll-text"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M15 12h-5" />\n  <path d="M15 8h-5" />\n  <path d="M19 17V5a2 2 0 0 0-2-2H4" />\n  <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />\n</svg>\n',
-  settings:
-    '\n  class="lucide lucide-settings"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />\n  <circle cx="12" cy="12" r="3" />\n</svg>\n',
-  landmark:
-    '\n  class="lucide lucide-landmark"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M10 18v-7" />\n  <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" />\n  <path d="M14 18v-7" />\n  <path d="M18 18v-7" />\n  <path d="M3 22h18" />\n  <path d="M6 18v-7" />\n</svg>\n',
-  crown:
-    '\n  class="lucide lucide-crown"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" />\n  <path d="M5 21h14" />\n</svg>\n',
-  flame:
-    '\n  class="lucide lucide-flame"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" />\n</svg>\n',
-  wind: '\n  class="lucide lucide-wind"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12.8 19.6A2 2 0 1 0 14 16H2" />\n  <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" />\n  <path d="M9.8 4.4A2 2 0 1 1 11 8H2" />\n</svg>\n',
-  moon: '\n  class="lucide lucide-moon"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />\n</svg>\n',
-  sun: '\n  class="lucide lucide-sun"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <circle cx="12" cy="12" r="4" />\n  <path d="M12 2v2" />\n  <path d="M12 20v2" />\n  <path d="m4.93 4.93 1.41 1.41" />\n  <path d="m17.66 17.66 1.41 1.41" />\n  <path d="M2 12h2" />\n  <path d="M20 12h2" />\n  <path d="m6.34 17.66-1.41 1.41" />\n  <path d="m19.07 4.93-1.41 1.41" />\n</svg>\n',
-  droplet:
-    '\n  class="lucide lucide-droplet"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7" />\n</svg>\n',
-  gem: '\n  class="lucide lucide-gem"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M10.5 3 8 9l4 13 4-13-2.5-6" />\n  <path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" />\n  <path d="M2 9h20" />\n</svg>\n',
-  x: '\n  class="lucide lucide-x"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M18 6 6 18" />\n  <path d="m6 6 12 12" />\n</svg>\n',
-  "chevron-left":
-    '\n  class="lucide lucide-chevron-left"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="m15 18-6-6 6-6" />\n</svg>\n',
-  plus: '\n  class="lucide lucide-plus"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M5 12h14" />\n  <path d="M12 5v14" />\n</svg>\n',
-  pause:
-    '\n  class="lucide lucide-pause"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <rect x="14" y="3" width="5" height="18" rx="1" />\n  <rect x="5" y="3" width="5" height="18" rx="1" />\n</svg>\n',
-  play: '\n  class="lucide lucide-play"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />\n</svg>\n',
-  "fast-forward":
-    '\n  class="lucide lucide-fast-forward"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 12 18z" />\n  <path d="M2 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 2 18z" />\n</svg>\n',
-  trophy:
-    '\n  class="lucide lucide-trophy"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />\n  <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />\n  <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />\n  <path d="M4 22h16" />\n  <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />\n  <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />\n</svg>\n',
-  gift: '\n  class="lucide lucide-gift"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 7v14" />\n  <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" />\n  <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" />\n  <rect x="3" y="7" width="18" height="4" rx="1" />\n</svg>\n',
-  map: '\n  class="lucide lucide-map"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" />\n  <path d="M15 5.764v15" />\n  <path d="M9 3.236v15" />\n</svg>\n',
-  "shield-user":
-    '\n  class="lucide lucide-shield-user"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />\n  <path d="M6.376 18.91a6 6 0 0 1 11.249.003" />\n  <circle cx="12" cy="11" r="4" />\n</svg>\n',
-  sword:
-    '\n  class="lucide lucide-sword"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="m11 19-6-6" />\n  <path d="m5 21-2-2" />\n  <path d="m8 16-4 4" />\n  <path d="M9.5 17.5 20.414 6.586A2 2 0 0 0 21 5.172V3h-2.172a2 2 0 0 0-1.414.586L6.5 14.5" />\n</svg>\n',
-  backpack:
-    '\n  class="lucide lucide-backpack"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />\n  <path d="M8 10h8" />\n  <path d="M8 18h8" />\n  <path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6" />\n  <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />\n</svg>\n',
+// Base, folded face and optional highlight for each paper icon.
+const paperIcons = {
+  "anvil": ["M1 5H12L14 3H23V10L17 12 15 17 20 19V21H5V19L9 17 8 12 4 11Z","M1 5 8 12 23 6 23 10 17 12 9 17 15 17 20 21H5L9 17 8 12Z","M1 5H12L14 3H23L18 6Z"],
+  "book-open-text": ["M1 4 9 5 12 8 15 5 23 4V19L15 20 12 22 9 20 1 19Z","M12 8 15 5 23 4 12 22Z M1 4 9 20 12 22 12 8Z","M12 8 9 5 1 4 12 12Z M12 8 15 5 23 4 12 12Z"],
+  "scroll-text": ["M3 2H19L22 5 21 9H18V19L16 22H3L1 18 2 15H5V6Z","M3 2 5 6V15L10 6H18L19 2Z M2 15 16 22H3Z M8 8H16L14 10H8Z M8 12H15L13 14H8Z"],
+  "droplet": ["M12 1 21 14 19 20 12 23 5 20 3 14Z","M12 1 21 14 12 23 3 14 12 17Z","M12 1 6 14 10 12Z"],
+  "wind": ["M1 10 16 2 22 4 18 8 16 6 10 10Z M1 12H19L23 9 22 14 5 16Z M5 18 17 16 20 20 15 23Z","M1 10 22 4 18 8 16 6Z M1 12 22 14 5 16Z M5 18 20 20 15 23Z"],
+  "pause": ["M4 3H10V21H4Z M14 3H20V21H14Z","M4 3 10 21H4Z M14 3 20 21H14Z"],
+  "play": ["M5 2 22 12 5 22Z","M5 12 22 12 5 22Z"],
+  "chevron-left": ["M18 1 4 12 18 23 13 12Z","M4 12 13 12 18 23Z"],
+  "shield-user": ["M2 5 12 1 22 5 20 16 12 23 4 16Z","M2 5 12 1 22 5 12 7Z M8 10 12 6 16 10 12 14Z M6 17 12 14 18 17 12 21Z","M2 5 4 16 12 23Z"],
+  "users-round": ["M5 6 9 2 14 5 13 10 9 12 5 10Z M1 21 3 14 9 12 15 14 17 21Z M16 4 21 6 20 11 16 12Z M16 13 22 15 24 21H19Z","M9 2 14 5 9 12Z M9 12 17 21H9Z M16 4 21 6 16 12Z M16 13 24 21H19Z"],
+  "sparkles": ["M12 0 15 9 24 12 15 15 12 24 9 15 0 12 9 9Z","M12 0V12L24 12 15 15 12 12V24L9 15 12 12H0L9 9Z"],
+  "flame": ["M12 23 4 19 2 11 7 14 10 1 16 11 19 6 22 17Z","M12 23 10 1 16 11 14 18 22 17Z","M2 11 7 14 12 23 4 19Z M10 1 14 18 16 11Z"],
+  "backpack": ["M3 7H21L23 21H1Z M7 7V2H17V7H15V4H9V7Z","M3 7 12 15 21 7 23 21 12 15 1 21Z"],
+  "crown": ["M1 4 7 10 12 2 17 10 23 4 20 20H4Z","M1 4 7 10 4 20 12 2 12 20 17 10 20 20Z"],
+  "sun": ["M12 0 15 6 21 3 18 9 24 12 18 15 21 21 15 18 12 24 9 18 3 21 6 15 0 12 6 9 3 3 9 6Z","M12 0 15 6 21 3 18 9 24 12 18 15 21 21 12 12 3 21 6 15 0 12 6 9 3 3 12 12Z","M12 0 12 12 9 6Z M12 12 18 15 21 21Z M0 12 6 9 12 12Z"],
+  "moon": ["M13 1 9 8 12 15 22 16 16 22 7 21 1 14 3 6Z M18 1 20 5 23 7 19 8 17 12 16 8 13 6 17 5Z","M13 1 1 14 9 8 7 21 12 15 16 22 22 16 12 15 9 8Z","M3 6 13 1 1 14Z M7 21 12 15 16 22Z"],
+  "sword": ["M2 19 8 13 5 9 10 10 17 3 23 1 21 7 14 14 15 19 11 16 5 22Z","M3 21 23 1 14 14 15 19 11 16 5 22Z"],
+  "settings": ["M9 1H15L16 5 21 5 23 10 20 12 23 16 20 20 16 19 14 23 9 23 8 19 3 20 1 15 4 12 1 9 4 4 8 5Z M7 12 12 17 17 12 12 7Z","M9 1 16 5 21 5 17 12 12 7Z M1 15 7 12 12 17 9 23Z M17 12 23 16 16 19Z"],
+  "plus": ["M9 2H15V9H22V15H15V22H9V15H2V9H9Z","M9 2 15 9 22 15H15V22L9 15 2 9H9Z"],
+  "x": ["M2 4 5 2 12 9 20 2 22 5 15 12 22 20 19 22 12 15 4 22 2 19 9 12Z","M2 4 15 12 22 20 12 15Z M12 9 20 2 15 12Z"],
+  "shield": ["M2 5 12 1 22 5 20 16 12 23 4 16Z","M12 1 22 5 12 10 12 23 4 16 2 5 12 10Z"],
+  "gem": ["M1 9 6 3H18L23 9 12 22Z","M1 9 8 9 12 22 16 9 23 9 18 3 16 9 12 3 8 9 6 3Z"],
+  "map": ["M2 6 9 2 15 6 22 2V18L15 22 9 18 2 22Z","M9 2 15 6V22L9 18Z M2 6 9 2 2 22Z M15 22 22 2V18Z"],
 };
+function paperSvg([base, shadow, light]) {
+  return `<path fill="currentColor" d="${base}"/><path fill="#432944" opacity=".38" d="${shadow}"/>` +
+    (light ? `<path fill="#fff9df" opacity=".8" d="${light}"/>` : "");
+}
+const icons = {};
+const svgPrefix = ' viewBox="0 0 24 24" aria-hidden="true">';
+for (const [key, shape] of Object.entries(paperIcons)) {
+  icons[key] = svgPrefix + paperSvg(shape) + '</svg>';
+}
+const blade = paperSvg(paperIcons.sword);
+icons.swords = svgPrefix + '<g transform="translate(24 0) scale(-1 1)">' + blade + '</g>' + blade + '</svg>';

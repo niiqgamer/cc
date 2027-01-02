@@ -946,3 +946,129 @@ aside.show {
     gap: 0.35em;
   }
 }
+
+#fortune {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(ellipse at 50% 40%, #315477, #142c4a 51%, #09182f);
+  color: var(--gold);
+  --unit: min(1vw, 1dvh, 8px);
+}
+#fortune canvas {
+  width: 100%;
+  height: 100%;
+}
+.fortuneLabel {
+  position: absolute;
+  top: calc(46% + 28 * var(--unit));
+  width: 100%;
+  text-align: center;
+  font: clamp(17px, 4.8vmin, 32px)/1.25 c, Georgia, serif;
+  letter-spacing: .06em;
+}
+.fortuneLabel em {
+  color: #e2ac62;
+}
+.fortuneTrack {
+  margin: min(2vh, 16px) auto 6px;
+  width: min(54vw, 250px);
+  height: 3px;
+  background: linear-gradient(90deg,#ffc674, #fff3c4) left / var(--loaded,0%) 100% no-repeat, #ffffff26;
+}
+.fortuneLabel span {
+  display: block;
+  color: #fff1d5;
+  font: 15px Arial, sans-serif;
+  letter-spacing: .12em;
+}
+
+@media (max-height: 370px) {
+  .fortuneLabel { top: 72%; font-size: 15px; }
+  .fortuneTrack { margin: 4px auto; }
+}
+
+/* Keep the dialog and its backdrop in the same sheet as the city. */
+.flying dialog[open] { animation: none; }
+.flying::view-transition {
+  background: radial-gradient(ellipse at 50% 45%, #315477, #142c4a 55%, #09182f);
+  pointer-events: auto;
+}
+.flying::view-transition-group(root) {
+  animation: paper-flight 1080ms linear both;
+  background: center / min(40vmin,272px) min(24vmin,163.2px) no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Cpath fill='%23fff4d8' d='M0 0L200 60 40 51Z'/%3E%3Cpath fill='%23c0894b' d='M40 51L200 60 36 105Z'/%3E%3Cpath fill='%23864c37' d='M36 105L59 69 200 60Z'/%3E%3Cpath fill='%23ffdda1' d='M0 120L59 69 200 60Z'/%3E%3Cpath fill='%23fff9e9' d='M0 120L59 69 200 60 60 73Z'/%3E%3Cpath fill='%23e2ad5b' d='M0 0L200 60 18 13Z'/%3E%3Cpath fill='%232b5480' d='M56 87L66 85 72 79 73 84 84 83 73 88 68 95 67 90Z'/%3E%3C/svg%3E");
+}
+.flying::view-transition-image-pair(root) { isolation: isolate; }
+.flying::view-transition-old(root),
+.flying::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: fold-page 1080ms linear both;
+}
+.flying::view-transition-new(root) { animation-direction: reverse; }
+@keyframes fold-page {
+  0% {
+    clip-path: polygon(0 0,100% 0,100% 50%,100% 100%,0 100%,0 58%,0 42%);
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  14% {
+    clip-path: polygon(0 0,66% 0,100% 50%,66% 100%,0 100%,5% 58%,5% 42%);
+    transform: scale(.73);
+    filter: brightness(1.2);
+  }
+  27%,100% {
+    clip-path: polygon(0 0,60% 30%,100% 50%,60% 70%,0 100%,29.5% 57.5%,20% 42.5%);
+    transform: scale(var(--wing-x),var(--wing-y));
+    filter: brightness(1.5);
+  }
+  20% { opacity: 1; }
+  29%,100% { opacity: 0; }
+}
+@keyframes paper-flight {
+  0%,100% { transform: none; }
+  28% { transform: translate(-5vw,3vh) rotate(-8deg); animation-timing-function: ease-in; }
+  49.99% { transform: translate(75vw,-16vh) rotate(-19deg); }
+  50% { transform: translate(-75vw,16vh) rotate(-19deg); animation-timing-function: ease-out; }
+  72% { transform: translate(5vw,-3vh) rotate(-8deg); }
+}
+
+/* The backs of the two corners sweep inward over the page, then become wings. */
+.flying::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  view-transition-name: wings;
+}
+.flying::view-transition-old(wings),
+.flying::view-transition-new(wings) {
+  background: linear-gradient(170deg, #dfaa64, #fff7de 36%, #f6d69d 50%, #dfaa64 51%, #fff7de 80%);
+}
+.flying::view-transition-group(wings) {
+  opacity: 1;
+  z-index: 1;
+  animation: paper-flight 1080ms linear both;
+}
+.flying::view-transition-old(wings),
+.flying::view-transition-new(wings) {
+  animation: turn-corners 1080ms linear both;
+  mix-blend-mode: normal;
+}
+.flying::view-transition-new(wings) { animation-direction: reverse; }
+@keyframes turn-corners {
+  0% {
+    transform: scale(1);
+    clip-path: polygon(100% 50%,100% 0,100% 0,100% 50%,100% 100%,100% 100%);
+  }
+  14% {
+    transform: scale(.73);
+    clip-path: polygon(100% 50%,66% 0,55% 29%,100% 50%,55% 71%,66% 100%);
+  }
+  27%,100% {
+    transform: scale(var(--wing-x),var(--wing-y));
+    clip-path: polygon(100% 50%,0 0,20% 42.5%,100% 50%,29.5% 57.5%,0 100%);
+  }
+  0%,24% { opacity: 1; }
+  29%,100% { opacity: 0; }
+}

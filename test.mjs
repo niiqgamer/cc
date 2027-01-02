@@ -22,7 +22,7 @@ const context = vm.createContext({
   clearTimeout() {},
   assert,
 });
-for (const f of ["icons.js", "game.js"])
+for (const f of ["icons.js", "paper.js", "game.js"])
   vm.runInContext(readFileSync(f, "utf8"), context);
 for (let i = 0; i < 8; i++)
   for (let p = 0; p < 8; p++)
